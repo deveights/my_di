@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_di/providers/favorites_provider.dart';
-import 'package:my_di/providers/products_provider.dart';
 import 'package:my_di/screens/home_screen.dart';
-import 'package:my_di/screens/products_screen.dart';
+import 'package:my_di/services/get_fake_products_service.dart';
 import 'package:my_di/services/get_products_service.dart';
 import 'package:provider/provider.dart';
 
@@ -12,6 +11,7 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (context) => FavoritesProvider()),
         Provider(create: (context) => GetProductsService()),
+        Provider(create: (context) => GetFakeProductsService()),
       ],
       child: MyApp(),
     ),

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:my_di/const/dummy_data.dart';
+import 'package:my_di/providers/fake_products_provider.dart';
 import 'package:my_di/providers/favorites_provider.dart';
 import 'package:my_di/providers/products_provider.dart';
 import 'package:my_di/screens/favorites_screen.dart';
 import 'package:my_di/screens/products_screen.dart';
+import 'package:my_di/services/get_fake_products_service.dart';
 import 'package:my_di/services/get_products_service.dart';
 import 'package:provider/provider.dart';
 
@@ -87,10 +89,18 @@ class HomeScreen extends StatelessWidget {
                     minimumSize: Size(MediaQuery.sizeOf(context).width, 44),
                   ),
                   onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => FavoritesScreen(),
-                      ),
+                    // Navigator.of(context).push(
+                    //   MaterialPageRoute(
+                    //     builder: (context) => FavoritesScreen(),
+                    //   ),
+                    // );
+
+                    ChangeNotifierProvider(
+                      create: (context) {
+                        return FakeProductsProvider(
+                          service: context.read<GetFakeProductsService>(),
+                        );
+                      },
                     );
                   },
                   child: Text('Favorites'),
